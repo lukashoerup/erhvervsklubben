@@ -156,7 +156,8 @@ export const SAMPLE_ROW: Record<string, Record<string, unknown>> = {
   // unwritable-but-readable balance would still be a leak, and a writable one
   // would let a member forgive their own fines.
   fines: { record_id: 1, member_name: 'probe', rule_id: 'skaal', amount_kr: 50 },
-  payments: { month: '2026-01-01', amount_kr: 1 },
+  // A month no migration has imported: `payments` is unique per month.
+  payments: { month: '2099-01-01', amount_kr: 1 },
   // `member_last_seen` is deliberately absent. Its only column is a user id
   // that has to be a real account, and a made-up uuid here would risk the
   // denial landing on the foreign key rather than on the policy — the exact

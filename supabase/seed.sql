@@ -46,7 +46,7 @@ insert into public.attendances (record_id, member_name, attended) values
   (3, 'Alice', true), (3, 'Bob', true),  (3, 'Chris', true), (3, 'Dana', true),
   (4, 'Alice', false),(4, 'Bob', true),  (4, 'Chris', false);
 
--- One of each, so the RLS suite can tell "a member may read this" from "it is empty".
+-- One fine, so the RLS suite can tell "a member may read this" from "it is empty".
+-- `payments` already has the history the migrations import.
 insert into public.fines (record_id, member_name, rule_id, amount_kr) values
   ((select min(id) from public.attendance_records), 'Bob', 'skaal', 50);
-insert into public.payments (month, amount_kr) values ('2025-01-01', 200);
