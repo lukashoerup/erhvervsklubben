@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import { todayISO } from '../lib/dates'
@@ -530,13 +531,18 @@ export type MeetingWrite = {
  * correct.
  *
  * Deliberately not a transaction: PostgREST has no way to offer one. A failure
- * halfway leaves the meeting saved and some ticks not, which is visible on the
- * next render and fixable by pressing Gem again — the alternative, deleting
+ * halfway leaves the meeting saved and some ticks not, which is fixable by
+ * pressing Gem again: a retry first asks what the failed attempt got written
+ * (`alreadyWritten`) and finishes that meeting. Until 2026-12-30 it started over
+ * and gave the club the same evening twice. The alternative, deleting
  * and re-inserting the attendance rows, turns the same failure into a meeting
  * whose attendance is simply gone.
  */
 export function useSaveMeeting() {
   const qc = useQueryClient()
+  // Whether this form has already tried and failed. One hook per open form, so it
+  // is about this meeting and no other.
+  const failedBefore = useRef(false)
   return useMutation({
     mutationFn: async ({ id, record, attendance, stored, time }: MeetingWrite) => {
       // A meeting still ahead goes in the calendar, and this is the *only* place
@@ -579,6 +585,7 @@ export function useSaveMeeting() {
       if (DEMO) return demoSaveMeeting({ id, record, attendance, stored })
 
       let recordId = id
+      if (recordId === null && failedBefore.current) recordId = await alreadyWritten(record)
       if (recordId === null) {
         const created = await supabase()
           .from('attendance_records')
@@ -596,14 +603,15 @@ export function useSaveMeeting() {
       }
 
       const names = Object.keys(attendance)
+      // After a failure the form's own idea of what is stored is out of date: some
+      // rows may have landed. Read them back rather than insert them twice.
+      const isNew = id === null
+      const held: Attendance = failedBefore.current ? await heldAttendance(recordId) : stored
       // A brand new meeting gets a row per member either way — that is the
       // shape "one row per member per meeting" the club's data is supposed to
       // have, and the reason to keep writing it for meetings the app creates.
-      const fresh = id === null ? names : names.filter((n) => stored[n] === undefined && attendance[n])
-      const changed =
-        id === null
-          ? []
-          : names.filter((n) => stored[n] !== undefined && stored[n] !== attendance[n])
+      const fresh = names.filter((n) => held[n] === undefined && (isNew || attendance[n]))
+      const changed = names.filter((n) => held[n] !== undefined && held[n] !== attendance[n])
 
       if (fresh.length > 0) {
         const { error } = await supabase()
@@ -627,14 +635,59 @@ export function useSaveMeeting() {
         if (error) throw error
       }
     },
+    onError: () => {
+      failedBefore.current = true
+    },
     // Both tables, because one form now writes either. `AFFECTED` maps
     // attendance_records to ['attendance','finance'] and events to ['events'],
     // and invalidating a key nothing fetched costs nothing.
     onSuccess: () => {
+      failedBefore.current = false
       refresh('attendance_records', qc)
       refresh('events', qc)
     },
   })
+}
+
+/**
+ * The meeting a failed save may have created anyway, or null.
+ *
+ * Matched on everything that identifies an evening — number, lead and date — and
+ * only ever asked on a retry, because the club's numbers do repeat and a first save
+ * must never be mistaken for an older meeting. Newest first for the same reason.
+ */
+async function alreadyWritten(record: MeetingRecord): Promise<number | null> {
+  const { data, error } = await supabase()
+    .from('attendance_records')
+    .select('id, meeting_number, lead, meeting_date')
+    .eq('meeting_number', record.meeting_number)
+    .order('id', { ascending: false })
+  if (error) throw error
+  const rows = (data ?? []) as (Pick<MeetingRecord, 'meeting_number' | 'lead' | 'meeting_date'> & {
+    id: number
+  })[]
+  return (
+    rows.find(
+      (r) =>
+        r.meeting_number === record.meeting_number &&
+        r.lead === record.lead &&
+        r.meeting_date === record.meeting_date,
+    )?.id ?? null
+  )
+}
+
+/** The attendance rows a meeting has right now, member name → was present. */
+async function heldAttendance(recordId: number): Promise<Attendance> {
+  const { data, error } = await supabase()
+    .from('attendances')
+    .select('record_id, member_name, attended')
+    .eq('record_id', recordId)
+  if (error) throw error
+  return Object.fromEntries(
+    ((data ?? []) as AttendanceRow[])
+      .filter((r) => r.record_id === recordId)
+      .map((r) => [r.member_name, r.attended === true]),
+  )
 }
 
 /**

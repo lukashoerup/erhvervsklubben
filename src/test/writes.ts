@@ -21,11 +21,17 @@ export const writes: Write[] = []
 export const state: {
   rows: Record<string, unknown[]>
   failWrites: boolean
+  /** Tables whose writes are refused, when only half of a save should fail. */
+  failTables: string[]
+  /** Every read answers with an error — the database is paused. */
+  failReads: boolean
   /** The `id` the database hands back to an insert that asks for its row. */
   insertedId: number
 } = {
   rows: {},
   failWrites: false,
+  failTables: [],
+  failReads: false,
   insertedId: 99,
 }
 
@@ -33,6 +39,8 @@ export function reset(rows: Record<string, unknown[]> = {}) {
   writes.length = 0
   state.rows = rows
   state.failWrites = false
+  state.failTables = []
+  state.failReads = false
   state.insertedId = 99
 }
 
@@ -78,7 +86,7 @@ function builder(table: string) {
 
   // oxlint-disable-next-line no-thenable
   b.then = (resolve: (v: unknown) => unknown) => {
-    if (write && state.failWrites) {
+    if (write ? state.failWrites || state.failTables.includes(table) : state.failReads) {
       return Promise.resolve({ data: null, error: { message: 'nede' } }).then(resolve)
     }
     const rows = state.rows[table] ?? []

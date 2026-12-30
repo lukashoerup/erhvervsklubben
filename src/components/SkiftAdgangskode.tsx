@@ -7,7 +7,7 @@ import { Eyebrow } from './SectionTitle'
 
 /**
  * Supabase's own floor is six. Eight, because the club's logins were handed out by
- * its treasurer rather than chosen — one member is on `1234` — and this form exists
+ * its treasurer rather than chosen, and this form exists
  * precisely to get off those. A rule the field states before it is broken rather
  * than after: the hint is on screen from the moment the fold opens.
  */
@@ -73,7 +73,7 @@ export function SkiftAdgangskode() {
           screen-reader behaviour come for free. */}
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between p-4">
         <Eyebrow>Skift adgangskode</Eyebrow>
-        <span className="text-[0.62rem] text-faint">Kun din egen</span>
+        <span className="text-[0.6875rem] text-faint">Kun din egen</span>
       </summary>
 
       <form
@@ -111,7 +111,7 @@ export function SkiftAdgangskode() {
         {/* One line, and only the one that applies. Three simultaneous complaints
             about a half-typed password is noise; the rule is stated up front and the
             others only appear once they are actually true. */}
-        <p className="text-[0.68rem] leading-relaxed text-faint" role="status">
+        <p className="text-[0.6875rem] leading-relaxed text-faint" role="status">
           {short
             ? `Mindst ${MIN} tegn.`
             : mismatch

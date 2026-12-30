@@ -237,6 +237,16 @@
   }
 }
 
+/* 16 px in every field, whatever the label around it is set in. iOS Safari zooms
+   the page when a field under 16 px takes focus and does not zoom back, so a
+   form at 14 px makes the member pinch out before every next field. Unlayered on
+   purpose: it has to beat the `text-sm` utilities the fields carry. */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
 body {
   background: var(--color-ground);
   color: var(--color-ink);

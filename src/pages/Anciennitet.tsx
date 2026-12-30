@@ -78,6 +78,7 @@ export default function Anciennitet() {
   if (error) return <Problem />
 
   const names = data.roster.map((r) => r.name)
+  const heldDates = data.meetings.flatMap((m) => (m.date ? [m.date] : []))
   // Grouped once, not filtered per card: 28 cards over 30 fines is 840
   // comparisons on every render of the club's longest page.
   const finesByMeeting = new Map<number, MeetingFine[]>()
@@ -159,7 +160,7 @@ export default function Anciennitet() {
     return (
       <div className="flex flex-col gap-3">
         {newMeeting}
-        <Moedekalender onRecord={mayEdit ? recordFrom : undefined} />
+        <Moedekalender onRecord={mayEdit ? recordFrom : undefined} heldDates={heldDates} />
         <p className="text-sm text-muted">Ingen møder registreret endnu.</p>
       </div>
     )
@@ -182,7 +183,7 @@ export default function Anciennitet() {
           som de gamle møder … Det er jo alt sammen møder." Nothing past is drawn
           here, so no meeting is on this page twice and nothing needs deduplicating
           — see components/Moedekalender.tsx. */}
-      <Moedekalender onRecord={mayEdit ? recordFrom : undefined} />
+      <Moedekalender onRecord={mayEdit ? recordFrom : undefined} heldDates={heldDates} />
 
       {data.meetings.map((m) =>
         mayEdit && open === m.id ? (

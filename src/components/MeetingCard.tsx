@@ -56,7 +56,7 @@ export function MeetingHead({
           club's signature. */}
       <span className="ek-figure text-[1.25rem] leading-none">{figure}</span>
       <h3 className="min-w-0 text-[0.92rem] font-semibold">{heading}</h3>
-      <span className="tabular ml-auto shrink-0 text-[0.65rem] text-faint">{aside}</span>
+      <span className="tabular ml-auto shrink-0 text-[0.6875rem] text-faint">{aside}</span>
       {/* "Én blå streg som signatur" (§01), giving every card a masthead.
           Absolute, so it costs no height on the longest page in the app: it lands
           in the gap the line under it already leaves.
@@ -130,7 +130,7 @@ export function MeetingCard({
       // phone is where this page is read.
       title={name}
       className={[
-        'grid size-6 place-items-center rounded-[5px] border text-[0.55rem] font-semibold',
+        'grid size-6 place-items-center rounded-[5px] border text-[0.6875rem] font-semibold',
         present ? PIP.present : PIP.absent,
         name === me ? 'outline-2 outline-offset-1 outline-accent' : '',
       ].join(' ')}
@@ -174,7 +174,7 @@ export function MeetingCard({
         </p>
       )}
 
-      <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6rem] text-faint">
+      <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] text-faint">
         <span className="flex items-center gap-1.5">
           <span aria-hidden="true" className={`size-3 rounded-[3px] border ${SWATCH.present}`} />
           <span className="tabular">{meeting.present.length}</span> til stede
@@ -237,7 +237,7 @@ export function MeetingCard({
                 re-subsetting the file renders a blank box, which the icon set
                 says in its own header. Two words cost nothing and are the one
                 affordance that cannot fall back to nothing. */}
-            <span className="shrink-0 pt-px text-[0.62rem] tracking-wide text-accent uppercase">
+            <span className="shrink-0 pt-px text-[0.6875rem] tracking-wide text-accent uppercase">
               <span className="group-open:hidden">Mere</span>
               <span className="hidden group-open:inline">Skjul</span>
             </span>
@@ -370,7 +370,7 @@ export function AttendanceSummary({ roster }: { roster: RosterEntry[] }) {
                 (60 → 41 fps at a 4× CPU throttle). The bar growing under the
                 number is the gesture here; the number arriving as well says the
                 same thing twice and charges the page for it. */}
-            <span className="tabular text-[0.6rem] leading-none font-semibold text-ink">
+            <span className="tabular text-[0.6875rem] leading-none font-semibold text-ink">
               {r.attended}
             </span>
             <span aria-hidden="true" className="flex h-full w-full items-end px-0.5">
@@ -388,12 +388,12 @@ export function AttendanceSummary({ roster }: { roster: RosterEntry[] }) {
                 style={{ height: `${top ? Math.max(4, (r.attended / top) * 100) : 4}%` }}
               />
             </span>
-            <span className="tabular text-[0.55rem] leading-none text-muted">{r.label}</span>
+            <span className="tabular text-[0.6875rem] leading-none text-muted">{r.label}</span>
             {/* Faint, not muted: the label is what a reader scans for, and this
                 figure is what he reads once he has found the man. Zero is
                 printed as 0 — a member who has never led is a fact about the
                 rota, not a gap in it. */}
-            <span data-led className="tabular text-[0.55rem] leading-none text-faint">
+            <span data-led className="tabular text-[0.6875rem] leading-none text-faint">
               {r.led}
             </span>
           </li>
@@ -462,7 +462,7 @@ export function AttendanceSummary({ roster }: { roster: RosterEntry[] }) {
             <li
               role="presentation"
               aria-hidden="true"
-              className="self-end pl-1 text-[0.5rem] leading-none text-faint"
+              className="self-end pl-1 text-[0.6875rem] leading-none text-faint"
               style={{ gridColumn: n + 1, gridRow: 1 }}
             >
               lead
@@ -476,13 +476,13 @@ export function AttendanceSummary({ roster }: { roster: RosterEntry[] }) {
             >
               {maxLed > 0 && (
                 <span
-                  className="tabular absolute left-1 -translate-y-1/2 text-[0.5rem] leading-none text-faint"
+                  className="tabular absolute left-1 -translate-y-1/2 text-[0.6875rem] leading-none text-faint"
                   style={{ top: pct(y(maxLed)) }}
                 >
                   {maxLed}
                 </span>
               )}
-              <span className="tabular absolute bottom-0 left-1 text-[0.5rem] leading-none text-faint">
+              <span className="tabular absolute bottom-0 left-1 text-[0.6875rem] leading-none text-faint">
                 0
               </span>
             </li>
@@ -490,7 +490,7 @@ export function AttendanceSummary({ roster }: { roster: RosterEntry[] }) {
         )}
       </ul>
       {/* Said once under the strip rather than ten times inside it. */}
-      <p className="mt-2 text-[0.6rem] leading-snug text-faint">
+      <p className="mt-2 text-[0.6875rem] leading-snug text-faint">
         Linjen (skala til højre) og nederste tal: antal gange som lead.
       </p>
     </section>

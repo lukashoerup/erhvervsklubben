@@ -223,7 +223,7 @@ export function FineCapture({
                   )}
 
                   {refusedFor === key && (
-                    <span role="alert" className="mt-1 block text-[0.65rem] text-absent">
+                    <span role="alert" className="mt-1 block text-[0.6875rem] text-absent">
                       {REFUSED}
                     </span>
                   )}
@@ -289,7 +289,7 @@ export function FineCapture({
                     </button>
                   </div>
                   {!done && (
-                    <p className="mt-1 text-[0.65rem] text-absent">
+                    <p className="mt-1 text-[0.6875rem] text-absent">
                       Skriv et beløb på 1–{kr(MAX_DIVERSE_KR)} og hvad bøden er for.
                     </p>
                   )}

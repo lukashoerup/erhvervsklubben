@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/AuthContext'
 import { useMyMemberName } from '../data/useClubData'
@@ -27,13 +27,25 @@ export function Shell() {
   const progress = useRef<HTMLDivElement>(null)
   useScrollProgress(progress)
 
-  async function onSignOut() {
-    await signOut()
+  const leaving = useRef(false)
+  useEffect(
+    () => () => {
+      if (leaving.current) void signOut()
+    },
+    [signOut],
+  )
+
+  function onSignOut() {
     // To the landing page, not back to the login form. Since 2026-07-27 `/` is
     // the club's public face, so signing out now leaves you somewhere rather
     // than facing the box you just chose to step away from — and signing back
     // in is one tap from there.
-    navigate('/', { replace: true })
+    //
+    // Leave first, sign out once gone (the effect below). The other way round the
+    // guard on the page he is standing on sees "nobody signed in" and sends him to
+    // /login first. `forside` stops `/` forwarding him to /hjem in between.
+    leaving.current = true
+    navigate('/', { replace: true, state: { forside: true } })
   }
 
   return (
@@ -123,7 +135,7 @@ export function Shell() {
                   target, and the aria-label above means it costs the link's
                   name nothing. */}
               {me && (
-                <span className="mt-0.5 text-[0.62rem] tracking-wide text-muted">{me}</span>
+                <span className="mt-0.5 text-[0.6875rem] tracking-wide text-muted">{me}</span>
               )}
             </span>
           </Link>
@@ -158,7 +170,7 @@ export function Shell() {
           /* Columns from the route table, not a fixed four: adding a tab should
              not silently wrap the bar onto a second row. */
           style={{ gridTemplateColumns: `repeat(${NAV_ROUTES.length}, minmax(0, 1fr))` }}
-          className="sticky bottom-0 grid border-t border-line bg-surface"
+          className="sticky bottom-0 grid border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
         >
           {NAV_ROUTES.map((r) => (
             <NavLink
@@ -166,7 +178,7 @@ export function Shell() {
               to={r.path}
               end={r.path === '/'}
               className={({ isActive }) =>
-                `px-1 pt-2 pb-3 text-center text-[0.6rem] tracking-wide ${
+                `px-1 pt-2 pb-3 text-center text-[0.6875rem] tracking-wide ${
                   isActive ? 'text-accent' : 'text-faint'
                 }`
               }

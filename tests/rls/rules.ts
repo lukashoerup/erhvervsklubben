@@ -33,8 +33,14 @@ export const PUBLIC_TABLES = ['news', 'events'] as const
  * balance, and §3's split is a rule members are held to. Writing is the part
  * that has to stay with the admins — a member able to edit his own row could
  * set himself inactive and stop being charged kontingent.
+ *
+ * `fines` and `payments` moved here from ADMIN_ONLY_TABLES on 2026-12-30. Lukas opened
+ * the accounts to the members on 2026-07-27 and production has had it so since; this
+ * file and the migrations had not followed.
  */
-export const SHARED_TABLES = ['attendance_records', 'attendances', 'members'] as const
+export const SHARED_TABLES = [
+  'attendance_records', 'attendances', 'members', 'fines', 'payments',
+] as const
 
 /**
  * Personal rows — you see yours, not anyone else's.
@@ -119,16 +125,10 @@ export const MEMBER_WRITABLE_TABLES = ['news_comments'] as const
 /**
  * Admin-only, read included. Ordinary members cannot see these at all.
  *
- * Note this breaks the otherwise tidy "members read everything" rule, which is
- * why it is its own bucket rather than a footnote. Lukas, 2026-07-26: "Not
- * everyone should know how much money is in the bank account." He is the
- * club's treasurer; the balance is his to see, not the membership's.
- *
- * Populated 2026-07-26 when the finance tables landed. The guard below is what
- * made that a decision rather than an oversight: an unclassified table fails
- * the suite by name.
+ * Empty since the club's money was opened to the members (see SHARED_TABLES). The
+ * bucket stays, so the next admin-only table has somewhere to be declared.
  */
-export const ADMIN_ONLY_TABLES = ['fines', 'payments'] as const
+export const ADMIN_ONLY_TABLES: readonly string[] = []
 
 export const ALL_TABLES = [
   ...PUBLIC_TABLES, ...SHARED_TABLES, ...PERSONAL_TABLES,

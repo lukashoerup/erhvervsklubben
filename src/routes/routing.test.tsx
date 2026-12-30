@@ -1,3 +1,4 @@
+import { vi } from 'vitest'
 import { useState } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -229,4 +230,39 @@ test('a wrong password says so, without revealing whether the email exists', asy
 
   const alert = await screen.findByRole('alert')
   expect(alert).toHaveTextContent('Forkert e-mail eller adgangskode.')
+})
+
+test('a new page starts at its top', async () => {
+  // Økonomi opened 1.271 px down after a scroll on Anciennitet.
+  const user = userEvent.setup()
+  renderAt('/hjem', MEMBER)
+  vi.mocked(window.scrollTo).mockClear()
+  await user.click(screen.getByRole('link', { name: 'Regler' }))
+  expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
+})
+
+test('signing out lands on the club’s page, not on the password box', async () => {
+  const user = userEvent.setup()
+  function Harness() {
+    const [userId, setUserId] = useState<string | null>('u-1')
+    return (
+      <AuthContext.Provider
+        value={{
+          userId,
+          role: userId ? 'user' : null,
+          loading: false,
+          signIn: async () => ({ error: null }),
+          signOut: async () => setUserId(null),
+        }}
+      >
+        <MemoryRouter initialEntries={['/regler']}>
+          <App />
+        </MemoryRouter>
+      </AuthContext.Provider>
+    )
+  }
+  render(withQuery(<Harness />))
+  await user.click(screen.getByRole('button', { name: 'Log ud' }))
+  expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Et netværk i København')
+  expect(screen.queryByLabelText('Adgangskode')).not.toBeInTheDocument()
 })

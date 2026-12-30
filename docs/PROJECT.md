@@ -697,8 +697,8 @@ without losing data and without taking the old site down until an approved cutov
   project, so without this gate the one build that exists to be harmless could have
   changed a real member's real password. Two tests hold it.
 
-  Minimum eight characters, against Supabase's own floor of six, because one member
-  is on `1234` and getting off those is the point. Typed twice: a typo in a single
+  Minimum eight characters, against Supabase's own floor of six, because the
+  handed-out ones were short and getting off those is the point. Typed twice: a typo in a single
   field is a member locked out until Lukas fixes it by hand, which is the errand
   being retired.
 

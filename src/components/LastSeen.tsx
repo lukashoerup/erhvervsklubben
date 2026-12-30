@@ -228,7 +228,7 @@ export function LastSeen({ roster }: { roster: string[] }) {
           to keep in step with §03 for no gain. */}
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between p-4">
         <Eyebrow>Sidst set</Eyebrow>
-        <span className="text-[0.62rem] text-faint">Hele klubben</span>
+        <span className="text-[0.6875rem] text-faint">Hele klubben</span>
       </summary>
 
       {/* The club's weeks first, the members' underneath. Reordered on 2026-08-08
@@ -364,7 +364,7 @@ export function LastSeen({ roster }: { roster: string[] }) {
               still has to say the total and how to get at the rest: a chart whose
               numbers only appear on a tap is a chart whose numbers a first-time
               reader never finds. */}
-          <p className="mt-2 text-[0.68rem] leading-relaxed text-faint">
+          <p className="mt-2 text-[0.6875rem] leading-relaxed text-faint">
             Én søjle pr. uge, ældst til venstre — tryk på en søjle for at se hvem der
             var inde. I alt{' '}
             <span className="tabular">{weeks.reduce((n, w) => n + w.n, 0)}</span>{' '}
@@ -465,7 +465,7 @@ export function LastSeen({ roster }: { roster: string[] }) {
       {/* Said on the screen rather than only in this file, because the members
           can be told what is recorded about them by their treasurer reading it
           off the page. */}
-      <p className="px-4 pb-4 pt-3 text-[0.68rem] leading-relaxed text-faint">
+      <p className="px-4 pb-4 pt-3 text-[0.6875rem] leading-relaxed text-faint">
         {weeks.length > 0 && (
           <>
             Striben under hvert navn følger de samme uger som grafen ovenfor: et felt er
