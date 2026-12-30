@@ -161,7 +161,7 @@ export default function Nyheder() {
                     RLS lets a legacy row be blank even though the column is
                     not, and "— " on its own is a card that failed to load. */}
                 {n.author && (
-                  <p className="mt-2 text-[0.62rem] leading-none text-faint">
+                  <p className="mt-2 text-[0.6875rem] leading-none text-faint">
                     <span aria-hidden="true">— </span>
                     <span className="sr-only">Skrevet af </span>
                     {n.author}
@@ -175,7 +175,7 @@ export default function Nyheder() {
                  is a mark and this is a fact: the item is written and nobody outside
                  this page can see it yet. Whose draft it is matters to the reader —
                  the board sees everyone's here, a member only his own. */
-              <p className="mt-3 text-[0.68rem] leading-relaxed text-accent">
+              <p className="mt-3 text-[0.6875rem] leading-relaxed text-accent">
                 Kladde — afventer godkendelse. Den er ikke synlig for klubben endnu.
               </p>
             )}

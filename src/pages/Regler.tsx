@@ -38,7 +38,7 @@ export default function Regler() {
               <dt className="ek-figure w-[4.5rem] shrink-0 text-[1.05rem] leading-tight">
                 {r.kr} kr.
                 {r.perMinute && (
-                  <span className="mt-0.5 block font-sans text-[0.65rem] tracking-normal text-faint">
+                  <span className="mt-0.5 block font-sans text-[0.6875rem] tracking-normal text-faint">
                     +{r.perMinute}/min
                   </span>
                 )}
@@ -54,7 +54,7 @@ export default function Regler() {
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-[0.68rem] leading-relaxed text-faint">
+        <p className="mt-3 text-[0.6875rem] leading-relaxed text-faint">
           Et medlem kan ikke pålægges mere end én bøde pr. forseelse pr. møde.
           Bøder opkræves kvartalsvist af kassereren.
         </p>
@@ -79,7 +79,7 @@ export default function Regler() {
           the text is verbatim and the folding does the shortening. */}
       <section data-reveal className="rounded-2xl border border-line bg-surface p-4">
         <SectionTitle onCard>Vedtægter</SectionTitle>
-        <p className="mt-2 text-[0.68rem] leading-relaxed text-faint">
+        <p className="mt-2 text-[0.6875rem] leading-relaxed text-faint">
           Vedtaget på generalforsamlingen. Ændringer kræver 2/3 flertal, jf. §14.
         </p>
         <div className="mt-3">

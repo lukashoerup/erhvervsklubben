@@ -23,7 +23,7 @@ import type { ReactNode } from 'react'
  * twelve pixels of blue at the left edge of every label is what makes the start
  * of a block findable on screens that are fifteen blocks long.
  */
-const LABEL = 'flex items-center gap-2 text-[0.58rem] tracking-[0.14em] text-muted uppercase'
+const LABEL = 'flex items-center gap-2 text-[0.6875rem] tracking-[0.14em] text-muted uppercase'
 
 /** aria-hidden: the streg is punctuation, not a word. */
 function Streg() {

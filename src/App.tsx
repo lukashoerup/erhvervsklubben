@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { useAuth } from './auth/AuthContext'
 import { useMarkSeen } from './data/lastSeen'
 import { useReveal } from './lib/reveal'
@@ -33,6 +34,15 @@ export default function App() {
   // visit. In the Shell it would fire again each time he left the members' area
   // and came back, which would turn a visit into a count of round trips.
   useMarkSeen(useAuth().userId)
+
+  // A new page starts at its top. The router keeps the scroll position otherwise,
+  // so leaving Anciennitet halfway down opened Økonomi 1.271 px in. Back and
+  // forward (POP) are left alone: there the browser restores where he was.
+  const { pathname } = useLocation()
+  const navigation = useNavigationType()
+  useEffect(() => {
+    if (navigation !== 'POP') window.scrollTo(0, 0)
+  }, [pathname, navigation])
 
   return (
     <Routes>

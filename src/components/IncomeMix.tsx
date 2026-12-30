@@ -87,7 +87,7 @@ export function IncomeMix({
   return (
     <section data-reveal className="rounded-2xl border border-line bg-surface p-4">
       <SectionTitle onCard>Indtægtsfordeling pr. kvartal</SectionTitle>
-      <p className="mt-2 text-[0.68rem] leading-relaxed text-faint">
+      <p className="mt-2 text-[0.6875rem] leading-relaxed text-faint">
         Hvad klubben har opkrævet, fordelt på kilde. Kvartaler, fordi bøder
         opkræves kvartalsvist og der er møde hver anden måned — pr. måned ville
         kurven vise klubbens kalender frem for dens økonomi.
@@ -105,8 +105,8 @@ export function IncomeMix({
               className={`mt-[0.3em] size-2.5 shrink-0 rounded-[3px] ${FILL[k]}`}
               style={{ backgroundColor: 'currentColor' }}
             />
-            <dt className="text-[0.68rem] text-muted">{MIX_LABELS[k]}</dt>
-            <dd className="tabular text-[0.68rem] font-semibold text-ink">{kr(sumOf(k))}</dd>
+            <dt className="text-[0.6875rem] text-muted">{MIX_LABELS[k]}</dt>
+            <dd className="tabular text-[0.6875rem] font-semibold text-ink">{kr(sumOf(k))}</dd>
           </div>
         ))}
       </dl>
@@ -140,14 +140,14 @@ export function IncomeMix({
                 tickLine={false}
                 axisLine={false}
                 interval={0}
-                tick={{ className: 'fill-faint tabular', fontSize: 10 }}
+                tick={{ className: 'fill-faint tabular', fontSize: 11 }}
               />
               <YAxis
                 width={46}
                 tickLine={false}
                 axisLine={false}
                 tickFormatter={(v: number) => v.toLocaleString('da-DK')}
-                tick={{ className: 'fill-faint tabular', fontSize: 10 }}
+                tick={{ className: 'fill-faint tabular', fontSize: 11 }}
               />
               <Tooltip content={<Readout />} cursor={{ className: 'fill-line/40' }} />
               {/* One stack, in `MIX_KEYS` order and never in size order.
@@ -216,7 +216,7 @@ export function IncomeMix({
 
       {/* The two things a bar chart of this data can be misread as, said plainly.
           Both are facts about the source, not caveats about the drawing. */}
-      <p className="mt-3 text-[0.68rem] leading-relaxed text-faint">
+      <p className="mt-3 text-[0.6875rem] leading-relaxed text-faint">
         Kontingentdelen er beregnet — takst gange de medlemmer, klubben opkrævede i
         måneden. Banken viser ét samlet beløb pr. måned og har aldrig delt det op,
         så opdelingen her er klubbens egen, ikke bankens. Og en indbetaling hører

@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon'
 import { daDate } from '../lib/dates'
 import { useAttendance, useMyMemberName, useNews, useUpcoming } from '../data/useClubData'
 import { Eyebrow } from '../components/SectionTitle'
+import { Loading, Problem } from '../components/State'
 import { SkiftAdgangskode } from '../components/SkiftAdgangskode'
 
 /**
@@ -50,13 +51,30 @@ export default function Home() {
             {/* The pin is the system's, not decoration: §03 names `place` as
                 "Sted", and §04's mobile Hjem draws this exact chip with it —
                 blue mark, muted text, hairline pill. */}
+            {next.lead && <p className="mt-1.5 text-sm text-ink">Lead: {next.lead}</p>}
             {next.location && (
               <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-xs text-muted">
                 <Icon name="place" className="text-base text-accent" />
                 {next.location}
               </p>
             )}
+            {/* Where the evening goes on afterwards is written here, and it was only
+                on Anciennitet. */}
+            {next.description && (
+              <p className="mt-3 text-[0.8rem] leading-relaxed whitespace-pre-line text-muted">
+                {next.description}
+              </p>
+            )}
           </>
+        ) : upcoming.isPending ? (
+          <div className="mt-2">
+            <Loading what="næste møde" />
+          </div>
+        ) : upcoming.isError ? (
+          /* Not "ikke planlagt": a failed read says nothing about the calendar. */
+          <div className="mt-2">
+            <Problem />
+          </div>
         ) : (
           <>
             <h2 className="mt-2 font-serif text-[1.5rem] leading-[1.15]">Ikke planlagt endnu</h2>
@@ -86,7 +104,7 @@ export default function Home() {
         <Link to="/nyheder" data-reveal className="rounded-2xl border border-line bg-surface p-4">
           {/* Muted, where this was blue. A date is not something you can tap;
               the whole card is, and it says so by being a link. */}
-          <p className="tabular text-[0.6rem] tracking-[0.1em] text-muted uppercase">
+          <p className="tabular text-[0.6875rem] tracking-[0.1em] text-muted uppercase">
             {daDate(latest.date, { day: 'numeric', month: 'long' })}
           </p>
           <h3 className="mt-1.5 text-[0.95rem] leading-snug font-semibold">{latest.title}</h3>
@@ -155,7 +173,7 @@ function Stat({ n, suffix = '', label }: { n: number | null; suffix?: string; la
       <div data-count={n ?? undefined} className="ek-figure text-[1.625rem] leading-none">
         {n === null ? '—' : `${n.toLocaleString('da-DK')}${suffix}`}
       </div>
-      <div className="mt-2 text-[0.55rem] tracking-wider text-faint uppercase">{label}</div>
+      <div className="mt-2 text-[0.6875rem] tracking-wider text-faint uppercase">{label}</div>
     </div>
   )
 }

@@ -99,8 +99,8 @@ export default function Landing() {
 
       <div className="mx-auto max-w-[1180px] px-5 pb-24 sm:px-8">
         <Kernefakta />
-        <Moedekalender events={events} />
-        <Nyt stories={stories} />
+        <Moedekalender events={events} failed={upcoming.isError} />
+        <Nyt stories={stories} failed={news.isError} />
         <Medlemskab />
       </div>
 
@@ -258,7 +258,7 @@ function Kernefakta() {
  * There genuinely are no future-dated events today (2026-07-27), so this is
  * the state the page ships in, not a fallback nobody will see.
  */
-function Moedekalender({ events }: { events: { id: string; title: string; date: string; time: string; location: string }[] }) {
+function Moedekalender({ events, failed }: { events: { id: string; title: string; date: string; time: string; location: string }[]; failed: boolean }) {
   return (
     <section className="pt-14 sm:pt-24">
       <SectionHead
@@ -274,7 +274,8 @@ function Moedekalender({ events }: { events: { id: string; title: string; date: 
           <Card className="min-h-[172px] border-accent/40 p-6 sm:col-span-2">
             <Label>Næste møde</Label>
             <p className="mt-2 font-serif text-[1.625rem] leading-tight">
-              Datoen er ikke offentliggjort
+              {/* A failed read is not an unpublished date. */}
+              {failed ? 'Kalenderen kan ikke hentes lige nu' : 'Datoen er ikke offentliggjort'}
             </p>
             <p className="mt-1.5 max-w-[520px] text-[13px] leading-[1.6] text-muted">
               {stk(statute(9).items[2])}
@@ -309,7 +310,7 @@ function Moedekalender({ events }: { events: { id: string; title: string; date: 
  * Recent news. Rows inside one card, not a card each — the system's list
  * idiom, separated by the lighter hairline.
  */
-function Nyt({ stories }: { stories: { id: string; title: string; excerpt: string; date: string }[] }) {
+function Nyt({ stories, failed }: { stories: { id: string; title: string; excerpt: string; date: string }[]; failed: boolean }) {
   return (
     <section className="pt-14 sm:pt-24">
       <SectionHead
@@ -323,7 +324,9 @@ function Nyt({ stories }: { stories: { id: string; title: string; excerpt: strin
       <Card className="mt-9 flex min-h-[132px] flex-col justify-center p-6">
         {stories.length === 0 ? (
           <p className="text-[15px] leading-[1.7] text-muted">
-            Der er ikke lagt nyheder frem endnu.
+            {failed
+              ? 'Nyhederne kan ikke hentes lige nu. Prøv igen om lidt.'
+              : 'Der er ikke lagt nyheder frem endnu.'}
           </p>
         ) : (
           stories.map((s) => (
@@ -334,7 +337,7 @@ function Nyt({ stories }: { stories: { id: string; title: string; excerpt: strin
               {/* Muted, matching /nyheder behind the login: a date is not a
                    destination, and the accent on this page belongs to the two
                    buttons and the rules that separate the sections. */}
-              <p className="tabular text-[10px] tracking-[0.18em] text-muted uppercase">
+              <p className="tabular text-[11px] tracking-[0.18em] text-muted uppercase">
                 {daDate(s.date)}
               </p>
               <h3 className="mt-1.5 text-[16px] leading-snug font-semibold">{s.title}</h3>

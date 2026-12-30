@@ -3,6 +3,20 @@ import { AuthContext, type AuthState, type Role } from './AuthContext'
 import { supabase } from '../lib/supabase'
 
 /**
+ * What a failed sign-in means, from the status alone.
+ *
+ * Every failure used to read "Forkert e-mail eller adgangskode", a paused
+ * database included — which sends a member off to change a password that was right.
+ * Only the server refusing the credentials (4xx) may say so; which of the two was
+ * wrong is still never told.
+ */
+export function signInMessage(status: number | undefined): string {
+  if (status === 429) return 'For mange forsøg. Vent et øjeblik og prøv igen.'
+  if (status && status >= 400 && status < 500) return 'Forkert e-mail eller adgangskode.'
+  return 'Siden kan ikke få fat i klubbens database lige nu. Prøv igen om lidt.'
+}
+
+/**
  * The real provider: wires Supabase auth into the context the guards read.
  *
  * The role comes from `profiles`, not from the JWT, because that is where the
@@ -60,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // The message is deliberately not passed through: Supabase distinguishes
     // "no such user" from "wrong password", and echoing that tells an attacker
     // which emails are members.
-    return { error: error ? 'Forkert e-mail eller adgangskode.' : null }
+    return { error: error ? signInMessage(error.status) : null }
   }, [])
 
   const signOut: AuthState['signOut'] = useCallback(async () => {
