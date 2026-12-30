@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Meeting } from '../data/derive'
 import { useSaveMeeting, type Attendance } from '../data/useClubData'
 import { todayISO } from '../lib/dates'
@@ -65,6 +65,32 @@ const TICK_STATE = {
 
 const SMALL =
   'inline-flex min-h-12 items-center justify-center rounded-btn border border-line px-3 text-sm text-muted hover:border-accent disabled:opacity-50'
+
+/**
+ * A meeting half written, kept for as long as the tab is open.
+ *
+ * The form is ten ticks and eight fields and it sits above a tab bar; one stray
+ * thumb used to throw all of it away. Only a *new* meeting: a correction starts from
+ * what the database holds, and an old draft laid over that would undo somebody.
+ * Storage can be refused (private browsing), and then the form works as before.
+ */
+type Kept = { draft: Draft; ticks: Attendance }
+const keptKey = (preset?: Draft) => `ek-moede-kladde:${preset?.meeting_date ?? 'ny'}`
+function readKept(key: string): Kept | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(key) ?? 'null') as Kept | null
+  } catch {
+    return null
+  }
+}
+function keep(key: string, value: Kept | null) {
+  try {
+    if (value) sessionStorage.setItem(key, JSON.stringify(value))
+    else sessionStorage.removeItem(key)
+  } catch {
+    // See above.
+  }
+}
 
 /** Danish has a singular and a plural, and neither of them is "deltagelse(r)". */
 export const deltagelser = (n: number) => `${n} ${n === 1 ? 'deltagelse' : 'deltagelser'}`
@@ -144,7 +170,9 @@ export function MeetingEditor({
 }) {
   const stored = storedAttendance(meeting)
   const save = useSaveMeeting()
-  const [draft, setDraft] = useState<Draft>(() => draftOf(meeting, nextNumber, preset))
+  const key = keptKey(preset)
+  const [kept] = useState(() => (meeting ? null : readKept(key)))
+  const [draft, setDraft] = useState<Draft>(() => kept?.draft ?? draftOf(meeting, nextNumber, preset))
   const [newName, setNewName] = useState('')
   const [ticks, setTicks] = useState<Attendance>(() =>
     Object.fromEntries(
@@ -154,9 +182,20 @@ export function MeetingEditor({
       [...new Set([...roster, ...Object.keys(stored)])].map((n) => [
         n,
         meeting ? (stored[n] ?? false) : true,
-      ]),
+      ]).concat(Object.entries(kept?.ticks ?? {})),
     ),
   )
+  // Written on every change, not on the way out: a phone that drops the tab gives no
+  // warning to write in. Not on the first render, so opening and leaving keeps nothing.
+  const touched = useRef(false)
+  useEffect(() => {
+    if (touched.current && !meeting) keep(key, { draft, ticks })
+    touched.current = true
+  }, [draft, ticks, key, meeting])
+  function close() {
+    keep(key, null)
+    onClose()
+  }
 
   // Alphabetical, unlike the card's pips, which run by anciennitet. Reading a
   // meeting and finding a name in it are different jobs: you arrive here
@@ -212,7 +251,7 @@ export function MeetingEditor({
       {
         onSuccess: () => {
           onSaved?.()
-          onClose()
+          close()
         },
       },
     )
@@ -224,11 +263,16 @@ export function MeetingEditor({
       draft={draft}
       onChange={setDraft}
       onSave={submit}
-      onCancel={onClose}
+      onCancel={close}
       saving={save.isPending}
       failed={save.isError}
       canSave={canSave}
     >
+      {kept && (
+        <p role="status" className="mt-1 text-xs text-muted">
+          Din kladde er hentet frem igen. Tryk Annullér for at begynde forfra.
+        </p>
+      )}
       {ahead ? (
         /* Said, not silently done. The form has just dropped ten buttons and
            gained a time field because of one character in the date, and a person
@@ -257,7 +301,7 @@ export function MeetingEditor({
                   {name}
                 </span>
                 <span
-                  className={`text-[0.55rem] leading-tight ${
+                  className={`text-[0.6875rem] leading-tight ${
                     ticks[name] ? 'text-present' : 'text-absent'
                   }`}
                 >

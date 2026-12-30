@@ -3,6 +3,13 @@
 _Updated 2026-10-24 (merged to `main` and published: møde #30, T094, T096; T096 — the app could not save a fine from 08.08 to today, fixed; "Diverse" fines with their own amount; T094 — October 2026 in the books from four screenshots, every transfer seen; møde #31's calendar row filled in from Have's announcement; `main` found behind production since 11.09; 2026-09-11: T092 — møde #30 recorded, four late fines, ten attendance rows, the `/moede` skill; 2026-09-05: T089/T090 — September 2026 in the books; the migration that kept CI red since 08.08 guarded; lead counts on the anciennitet strip). Single source of truth for "where are we". Update this at the
 end of every working session._
 
+## 2026-12-30: phone review (T097)
+
+The free Supabase project **paused itself in December** and was resumed 2026-12-30 with
+its data intact. Check its status before trusting an error on the site. The review's
+fixes are in a pull request; what they are and what is left for Lukas is in
+`tasks/done/T097-mobilgennemgang.md`. Production has no planned meeting in `events`.
+
 ## Start here if you are picking this up in a new session
 
 **Two checks before trusting anything below** (added 2026-08-08, after the repo and

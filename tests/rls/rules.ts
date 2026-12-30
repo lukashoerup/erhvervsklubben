@@ -33,8 +33,14 @@ export const PUBLIC_TABLES = ['news', 'events'] as const
  * balance, and §3's split is a rule members are held to. Writing is the part
  * that has to stay with the admins — a member able to edit his own row could
  * set himself inactive and stop being charged kontingent.
+ *
+ * `fines` and `payments` moved here from ADMIN_ONLY_TABLES on 2026-12-30. Lukas opened
+ * the accounts to the members on 2026-07-27 and production has had it so since; this
+ * file and the migrations had not followed.
  */
-export const SHARED_TABLES = ['attendance_records', 'attendances', 'members'] as const
+export const SHARED_TABLES = [
+  'attendance_records', 'attendances', 'members', 'fines', 'payments',
+] as const
 
 /**
  * Personal rows — you see yours, not anyone else's.
@@ -119,16 +125,10 @@ export const MEMBER_WRITABLE_TABLES = ['news_comments'] as const
 /**
  * Admin-only, read included. Ordinary members cannot see these at all.
  *
- * Note this breaks the otherwise tidy "members read everything" rule, which is
- * why it is its own bucket rather than a footnote. Lukas, 2026-07-26: "Not
- * everyone should know how much money is in the bank account." He is the
- * club's treasurer; the balance is his to see, not the membership's.
- *
- * Populated 2026-07-26 when the finance tables landed. The guard below is what
- * made that a decision rather than an oversight: an unclassified table fails
- * the suite by name.
+ * Empty since the club's money was opened to the members (see SHARED_TABLES). The
+ * bucket stays, so the next admin-only table has somewhere to be declared.
  */
-export const ADMIN_ONLY_TABLES = ['fines', 'payments'] as const
+export const ADMIN_ONLY_TABLES: readonly string[] = []
 
 export const ALL_TABLES = [
   ...PUBLIC_TABLES, ...SHARED_TABLES, ...PERSONAL_TABLES,
@@ -156,7 +156,8 @@ export const SAMPLE_ROW: Record<string, Record<string, unknown>> = {
   // unwritable-but-readable balance would still be a leak, and a writable one
   // would let a member forgive their own fines.
   fines: { record_id: 1, member_name: 'probe', rule_id: 'skaal', amount_kr: 50 },
-  payments: { month: '2026-01-01', amount_kr: 1 },
+  // A month no migration has imported: `payments` is unique per month.
+  payments: { month: '2099-01-01', amount_kr: 1 },
   // `member_last_seen` is deliberately absent. Its only column is a user id
   // that has to be a real account, and a made-up uuid here would risk the
   // denial landing on the foreign key rather than on the policy — the exact

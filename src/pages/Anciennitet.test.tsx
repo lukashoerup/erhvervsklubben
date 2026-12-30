@@ -837,3 +837,114 @@ describe('who may read “sidst set”', () => {
     expect(fold).not.toHaveTextContent(/kun kasserer/i)
   })
 })
+
+describe('a save that fails halfway', () => {
+  const fill = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(await screen.findByRole('button', { name: NEW_MEETING }))
+    await user.type(within(form()).getByLabelText('Lead'), 'Mads')
+    await user.type(within(form()).getByLabelText('Sted'), 'Rio Bravo')
+    fireEvent.change(within(form()).getByLabelText(/^Dato/), { target: { value: HELD_DATE } })
+  }
+  const gem = () => within(form()).getByRole('button', { name: 'Gem' })
+
+  it('finishes the same meeting on the second tap, never a second one', async () => {
+    const user = userEvent.setup()
+    renderPage('admin')
+    await fill(user)
+    state.failTables = ['attendances']
+    await user.click(gem())
+    expect(await screen.findByText('Kunne ikke gemme. Prøv igen.')).toBeInTheDocument()
+
+    // The record did land, and one attendance row with it.
+    state.failTables = []
+    state.rows.attendance_records = [
+      ...RECORDS,
+      { ...RECORDS[0], id: 99, meeting_number: 29, lead: 'Mads', meeting_date: HELD_DATE },
+    ]
+    state.rows.attendances = [
+      ...ATTENDANCES,
+      { record_id: 99, member_name: 'Anders', attended: true },
+    ]
+    writes.length = 0
+    await user.click(gem())
+    await waitFor(() => expect(writes).toHaveLength(2))
+    // Corrected rather than created: he may have changed a field before retrying.
+    expect(writes[0]).toMatchObject({ table: 'attendance_records', verb: 'update', id: '99' })
+    expect(writes[1].table).toBe('attendances')
+    const rows = writes[1].values as { record_id: number; member_name: string }[]
+    expect(rows.every((r) => r.record_id === 99)).toBe(true)
+    expect(rows.map((r) => r.member_name).sort()).toEqual(['Kasper', 'Mads', 'Saaby'])
+  })
+
+  it('creates the meeting on the second tap when the first never reached the database', async () => {
+    const user = userEvent.setup()
+    renderPage('admin')
+    await fill(user)
+    state.failWrites = true
+    await user.click(gem())
+    await screen.findByText('Kunne ikke gemme. Prøv igen.')
+    state.failWrites = false
+    writes.length = 0
+    await user.click(gem())
+    await waitFor(() => expect(writes).toHaveLength(2))
+    expect(writes.map((w) => w.table)).toEqual(['attendance_records', 'attendances'])
+  })
+})
+
+it('keeps a half-written meeting when a thumb hits the tab bar', async () => {
+  const user = userEvent.setup()
+  const first = renderPage('admin')
+  await user.click(await screen.findByRole('button', { name: NEW_MEETING }))
+  await user.type(within(form()).getByLabelText('Lead'), 'Mads')
+  await user.click(tick('Saaby'))
+  first.unmount()
+
+  renderPage('admin')
+  await user.click(await screen.findByRole('button', { name: NEW_MEETING }))
+  expect(within(form()).getByLabelText('Lead')).toHaveValue('Mads')
+  expect(tick('Saaby')).toHaveAttribute('aria-pressed', 'false')
+
+  // Annullér is the way to start over.
+  await user.click(within(form()).getByRole('button', { name: 'Annullér' }))
+  await user.click(screen.getByRole('button', { name: NEW_MEETING }))
+  expect(within(form()).getByLabelText('Lead')).toHaveValue('')
+})
+
+describe('the morning after', () => {
+  const ago = (n: number) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10)
+  const event = (id: string, date: string, location: string) => ({
+    id, title: 'Erhvervsklub #29', date, time: '18.30', lead: '', location, description: '',
+  })
+  const EVENTS = [
+    event('y', ago(1), 'Rio Bravo'),
+    event('held', '2026-04-09', 'Allerede ført'),
+    event('old', ago(200), 'For gammel'),
+  ]
+
+  it('still lets the admin record yesterday’s meeting', async () => {
+    const user = userEvent.setup()
+    reset({ attendance_records: RECORDS, attendances: ATTENDANCES, events: EVENTS })
+    renderPage('admin')
+    expect(await screen.findByText('Mangler deltagelse')).toBeInTheDocument()
+    expect(screen.queryByText('For gammel')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Registrér deltagelse' }))
+    expect(within(form()).getByLabelText('Sted')).toHaveValue('Rio Bravo')
+  })
+
+  it('hides it once that date has a record, and from a member', async () => {
+    reset({
+      attendance_records: [...RECORDS, { ...RECORDS[0], id: 3, lead: 'Mads', meeting_date: ago(1) }],
+      attendances: ATTENDANCES,
+      events: EVENTS,
+    })
+    const admin = renderPage('admin')
+    await screen.findByText('Esben')
+    expect(screen.queryByText('Mangler deltagelse')).not.toBeInTheDocument()
+    admin.unmount()
+
+    reset({ attendance_records: RECORDS, attendances: ATTENDANCES, events: EVENTS })
+    renderPage('user')
+    await screen.findByText('Esben')
+    expect(screen.queryByText('Mangler deltagelse')).not.toBeInTheDocument()
+  })
+})

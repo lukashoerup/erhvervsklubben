@@ -117,7 +117,7 @@ export function FineInsights({ fines }: { fines: FineRow[] }) {
         </>
       )}
 
-      <p className="mt-3 text-[0.68rem] leading-relaxed text-faint">
+      <p className="mt-3 text-[0.6875rem] leading-relaxed text-faint">
         {/* The dominance said in words as well as drawn, because it is the answer
             to his question and a reader should not have to measure a bar to get
             it. Rounded to a whole percent: the club does not need three decimals
@@ -236,7 +236,7 @@ export function FineInsights({ fines }: { fines: FineRow[] }) {
         ))}
       </dl>
 
-      <p className="mt-3 text-[0.68rem] leading-relaxed text-faint">
+      <p className="mt-3 text-[0.6875rem] leading-relaxed text-faint">
         Bøder pålagt, ikke bøder betalt. Hvad der er indbetalt, står i klubkassen.
       </p>
     </section>

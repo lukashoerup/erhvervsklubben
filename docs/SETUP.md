@@ -118,6 +118,10 @@ was modified, and the date backfill deliberately filled nothing rather than
 guess, because the events' titles do not match `Møde #N`. So every meeting is
 currently undated in production.
 
+**Commit as Lukas's GitHub account** (`<id>+lukashoerup@users.noreply.github.com`). Once
+the repository is private, Vercel's free plan refuses to deploy a commit whose author is
+not the project's owner. A `Co-Authored-By` line is fine.
+
 `rewrites` sends every unmatched path to `index.html`: the app routes in the
 browser, so without it a refresh on `/nyheder` would 404 from the CDN.
 

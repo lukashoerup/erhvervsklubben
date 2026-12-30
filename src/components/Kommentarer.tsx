@@ -82,7 +82,7 @@ export function Kommentarer({
         <ul aria-label="Kommentarer" className="flex flex-col gap-3">
           {thread.map((c) => (
             <li key={c.id} className="text-[0.8rem] leading-relaxed">
-              <p className="flex items-baseline gap-2 text-[0.62rem] leading-none text-faint">
+              <p className="flex items-baseline gap-2 text-[0.6875rem] leading-none text-faint">
                 <span className="font-semibold text-muted">{nameOf(c.author_id)}</span>
                 <span className="tabular">{daWhen(c.created_at)}</span>
               </p>

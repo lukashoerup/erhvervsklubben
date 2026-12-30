@@ -56,13 +56,13 @@ export function DateRail({
   return (
     <div className="relative w-12 shrink-0 pr-3 text-center">
       <div className="ek-figure text-[1.625rem] leading-none">{day}</div>
-      <div className="mt-1 text-[0.55rem] leading-none tracking-[0.1em] text-faint uppercase">
+      <div className="mt-1 text-[0.6875rem] leading-none tracking-[0.1em] text-faint uppercase">
         {month}
       </div>
       {year !== thisYear && (
-        <div className="tabular mt-1 text-[0.55rem] leading-none text-faint">{year}</div>
+        <div className="tabular mt-1 text-[0.6875rem] leading-none text-faint">{year}</div>
       )}
-      {time && <div className="tabular mt-1.5 text-[0.55rem] leading-none text-faint">{time}</div>}
+      {time && <div className="tabular mt-1.5 text-[0.6875rem] leading-none text-faint">{time}</div>}
       {/* The hairline is the whole rail — absolutely positioned, so it costs no
           width and cannot push the headline about, and it is what makes the
           numeral read as a date block rather than as a number that wandered in.

@@ -128,8 +128,23 @@ export function calendarHead(e: EventItem): { figure: string; heading: string } 
  * the history cards, visible and editable. The one path left — editing a planned
  * meeting to a past date — makes the card leave this list, so the form says so
  * before it is saved rather than after.
+ *
+ * **One exception, for the admin only** (2026-12-30): an evening from the last
+ * `AWAITING_DAYS` with no attendance record on its date. The calendar row was only
+ * drawn until midnight, and with it went "Registrér deltagelse" — on the morning
+ * after, which is when the club records its meetings. Paired on the date, and the
+ * window is what keeps the two old rows Lukas had removed out of sight.
  */
-export function Moedekalender({ onRecord }: { onRecord?: (e: EventItem) => void }) {
+const AWAITING_DAYS = 30
+
+export function Moedekalender({
+  onRecord,
+  heldDates = [],
+}: {
+  onRecord?: (e: EventItem) => void
+  /** Dates that already have an attendance record. */
+  heldDates?: string[]
+}) {
   const { data, isPending, error } = useEvents()
   const { role } = useAuth()
   const editor = useEditor('events')
@@ -157,6 +172,14 @@ export function Moedekalender({ onRecord }: { onRecord?: (e: EventItem) => void 
   const planned = data
     .filter((e) => e.date >= today)
     .sort((a, b) => b.date.localeCompare(a.date))
+  const oldest = new Date(Date.parse(`${today}T00:00:00Z`) - AWAITING_DAYS * 864e5)
+    .toISOString()
+    .slice(0, 10)
+  const awaiting = onRecord
+    ? data
+        .filter((e) => e.date < today && e.date >= oldest && !heldDates.includes(e.date))
+        .sort((a, b) => b.date.localeCompare(a.date))
+    : []
   // The next meeting, and therefore the one the design system marks by border
   // weight. Found by id rather than by position: after the sort above it is the
   // *last* of the planned, and `i === 0` quietly marking the furthest-off meeting
@@ -273,14 +296,16 @@ export function Moedekalender({ onRecord }: { onRecord?: (e: EventItem) => void 
   // ahead and a bare heading over an empty space would announce that the promise is
   // broken — but this is not the club's compliance report, and /hjem already leads
   // with the next meeting or the lack of one.
-  if (planned.length === 0) return null
+  if (planned.length === 0 && awaiting.length === 0) return null
 
   return (
     <>
+      {awaiting.length > 0 && <SectionTitle>Mangler deltagelse</SectionTitle>}
+      {awaiting.map((e) => (mayEdit && editor.editing(e.id) ? form(e.id) : card(e, false)))}
       {/* The one piece of furniture here: no section wrapper and no create button,
           so these fall into the single stream of meetings on /anciennitet rather
           than sitting in a box above it. */}
-      <SectionTitle>Planlagte møder</SectionTitle>
+      {planned.length > 0 && <SectionTitle>Planlagte møder</SectionTitle>}
       {planned.map((e) => (mayEdit && editor.editing(e.id) ? form(e.id) : card(e, e.id === nextId)))}
     </>
   )

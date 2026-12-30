@@ -249,7 +249,7 @@ function MissingDates() {
   if (undated.length === 0) return null
 
   return (
-    <p className="text-[0.68rem] leading-relaxed text-faint">
+    <p className="text-[0.6875rem] leading-relaxed text-faint">
       <span className="tabular">{undated.length}</span> af{' '}
       <span className="tabular">{meetings.length}</span> møder har ingen dato, og en
       bøde kan ikke placeres i en måned uden. Datoen sættes på mødets eget kort
@@ -429,50 +429,16 @@ export default function Oekonomi() {
       {READONLY && (
         <section data-reveal className="rounded-2xl border border-line bg-surface p-4">
           <SectionTitle onCard>Skrivebeskyttet forhåndsvisning</SectionTitle>
-          <p className="mt-2 text-[0.68rem] leading-relaxed text-faint">
+          <p className="mt-2 text-[0.6875rem] leading-relaxed text-faint">
             Denne udgave læser klubbens rigtige tal, men kan ikke ændre dem. Der
             kan hverken registreres bøder eller rettes datoer herfra.
           </p>
         </section>
       )}
 
-      {/* Every member, not just the treasurer (Lukas, 2026-07-27: members could
-          not see the club's finances at all). It shows what the club charges
-          against what it collects — not the bank balance, which is the card
-          above and still his. */}
-      <FinanceChart
-        ledger={ledger}
-        books={{
-          // What the expected curve is built from, so it can be checked rather
-          // than trusted. The card that used to say it — "Hvem betaler
-          // kontingent", nine of ten, and Oskar named as founding father — is
-          // gone at Lukas's word (2026-07-29): "Det ved alle godt." He is
-          // right, in a club of ten. What he was not saying is that the blue
-          // line is nine times the rate and not ten, and a member checking it
-          // on his fingers gets a different number — so the count survives as
-          // a clause in the chart's own caption, with no names and no card.
-          payers: payers.length,
-          fines: data.fines.length,
-          payments: data.payments.length,
-          meetings: meetings.length,
-          undatedMeetings: meetings.filter((m) => !m.month).length,
-        }}
-        budget={budget}
-        budgetMonths={budgetMonths}
-        budgetNotes={budgetNotes}
-      />
-
-      {/* Open to every member, and that is Lukas's instruction rather than an
-          oversight — 2026-07-30, twice in one sentence: "Alle medlemmer skal
-          kunne se det. Det samme med bøderne." Later the same day he opened the
-          last two blocks as well, so there is no longer anything on this page a
-          member cannot read. */}
-      <FineInsights fines={data.fines} />
-
-      <RecordFines />
-      <MissingDates />
-
-      {/* The collection list, and it is now what its name says. It used to be
+      {/* The collection list, right under the balance since 2026-12-30: on a phone it sat
+          below two charts, and it is what most people open the page for. It is what
+          its name says. It used to be
           `balancesByMember` over every fine ever incurred under the heading
           "Bøder pr. medlem", on a card next to the word udestående — the same
           conflation as the balance card, one screen down: it invited the
@@ -511,6 +477,42 @@ export default function Oekonomi() {
         )}
       </section>
 
+      {/* Every member, not just the treasurer (Lukas, 2026-07-27: members could
+          not see the club's finances at all). It shows what the club charges
+          against what it collects — not the bank balance, which is the card
+          above and still his. */}
+      <FinanceChart
+        ledger={ledger}
+        books={{
+          // What the expected curve is built from, so it can be checked rather
+          // than trusted. The card that used to say it — "Hvem betaler
+          // kontingent", nine of ten, and Oskar named as founding father — is
+          // gone at Lukas's word (2026-07-29): "Det ved alle godt." He is
+          // right, in a club of ten. What he was not saying is that the blue
+          // line is nine times the rate and not ten, and a member checking it
+          // on his fingers gets a different number — so the count survives as
+          // a clause in the chart's own caption, with no names and no card.
+          payers: payers.length,
+          fines: data.fines.length,
+          payments: data.payments.length,
+          meetings: meetings.length,
+          undatedMeetings: meetings.filter((m) => !m.month).length,
+        }}
+        budget={budget}
+        budgetMonths={budgetMonths}
+        budgetNotes={budgetNotes}
+      />
+
+      {/* Open to every member, and that is Lukas's instruction rather than an
+          oversight — 2026-07-30, twice in one sentence: "Alle medlemmer skal
+          kunne se det. Det samme med bøderne." Later the same day he opened the
+          last two blocks as well, so there is no longer anything on this page a
+          member cannot read. */}
+      <FineInsights fines={data.fines} />
+
+      <RecordFines />
+      <MissingDates />
+
       {/* "længere nede", as asked (Lukas, 2026-07-30) — under the curve and the
           fine insights, above the two ledger tables it is a summary of. */}
       <IncomeMix quarters={quarterMix} undatedKr={undatedKr} />
@@ -538,7 +540,7 @@ export default function Oekonomi() {
               readout show is here in text, so nothing on this page can only be
               read by having a mouse or seeing a colour. */}
           <SectionTitle onCard>Måned for måned</SectionTitle>
-          <p className="mt-2 text-[0.68rem] leading-relaxed text-faint">
+          <p className="mt-2 text-[0.6875rem] leading-relaxed text-faint">
             De samme tal som kurven, måned for måned frem for lagt sammen.
           </p>
           <div className="overflow-x-auto">
@@ -560,7 +562,7 @@ export default function Oekonomi() {
                     out that they are the same kind of number first. */}
                 {ledger.map((m) => (
                   <tr key={m.month} className="border-t border-line">
-                    <td className="py-1.5">{m.month}</td>
+                    <td className="py-1.5 whitespace-nowrap">{m.month}</td>
                     <td className="py-1.5 text-right">{kr(m.expected)}</td>
                     <td className="py-1.5 text-right">{kr(m.received)}</td>
                     {/* Ink and semibold rather than blue: the running balance
@@ -575,7 +577,7 @@ export default function Oekonomi() {
             </table>
           </div>
           {undatedKr > 0 && (
-            <p className="mt-2 text-[0.68rem] text-faint">
+            <p className="mt-2 text-[0.6875rem] text-faint">
               {kr(undatedKr)} i bøder hører til møder uden dato og indgår derfor
               ikke i månedsoversigten. De tælles stadig med i totalen.
             </p>
@@ -590,7 +592,7 @@ export default function Oekonomi() {
       {budgetMonths.length > 0 && (
         <section data-reveal className="rounded-2xl border border-dashed border-accent-d bg-surface p-4">
           <SectionTitle onCard>Budget · forventede bøder</SectionTitle>
-          <p className="mt-2 text-[0.68rem] leading-relaxed text-faint">
+          <p className="mt-2 text-[0.6875rem] leading-relaxed text-faint">
             Ikke penge klubben har. Det er, hvad kontingentet og et gennemsnitligt
             møde giver, hvis klubben fortsætter som hidtil.
           </p>
@@ -607,7 +609,7 @@ export default function Oekonomi() {
               <tbody className="tabular">
                 {budgetMonths.map((m) => (
                   <tr key={m.month} className="border-t border-line">
-                    <td className="py-1.5">{m.month}</td>
+                    <td className="py-1.5 whitespace-nowrap">{m.month}</td>
                     <td className="py-1.5 text-right">{kr(m.dues)}</td>
                     <td className="py-1.5 text-right font-semibold text-ink">
                       {kr(m.budgetedFines)}
@@ -621,7 +623,7 @@ export default function Oekonomi() {
         </section>
       )}
 
-      <p className="text-[0.68rem] leading-relaxed text-faint">
+      <p className="text-[0.6875rem] leading-relaxed text-faint">
         Alle tal er beregnet, ikke gemte — summen kan ikke komme i modstrid med
         sine egne poster. Bøder opkræves kvartalsvist; indeværende kvartal er{' '}
         <span className="tabular">{quarterOf(new Date().toISOString().slice(0, 7))}</span>.

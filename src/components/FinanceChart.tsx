@@ -226,7 +226,7 @@ export function FinanceChart({
           count is today's. Printing one number as though it held for the whole
           curve was true while the count was assumed and stopped being true the
           moment it was measured. */}
-      <p className="mt-2 text-[0.68rem] leading-relaxed text-faint">
+      <p className="mt-2 text-[0.6875rem] leading-relaxed text-faint">
         Akkumuleret, {span}. Forventet er kontingent fra de medlemmer, klubben
         opkrævede i den enkelte måned (<span className="tabular">{books.payers}</span> i
         dag), plus bøder; afstanden mellem kurverne er det, klubben har opkrævet
@@ -337,7 +337,7 @@ export function FinanceChart({
                 axisLine={false}
                 minTickGap={8}
                 interval="preserveStartEnd"
-                tick={{ className: 'fill-faint tabular', fontSize: 10 }}
+                tick={{ className: 'fill-faint tabular', fontSize: 11 }}
               />
               <YAxis
                 width={46}
@@ -349,7 +349,7 @@ export function FinanceChart({
                 domain={[0, ticks[ticks.length - 1]]}
                 ticks={ticks}
                 tickFormatter={(v: number) => v.toLocaleString('da-DK')}
-                tick={{ className: 'fill-faint tabular', fontSize: 10 }}
+                tick={{ className: 'fill-faint tabular', fontSize: 11 }}
               />
               <Tooltip content={<Readout />} cursor={{ className: 'stroke-line-hi', strokeWidth: 1 }} />
               {/* `currentColor` plus a text-* class on the wrapper, not a fill-*
@@ -475,7 +475,7 @@ function BudgetNote({
       {/* Muted, and no streg on this one: the dashed rule down its side is
           already the mark, and two blue marks on one four-line block is the
           uniformity this pass exists to undo. */}
-      <p className="text-[0.6rem] tracking-[0.14em] text-muted uppercase">
+      <p className="text-[0.6875rem] tracking-[0.14em] text-muted uppercase">
         Forventede bøder · budget
       </p>
       {/* Both figures in the same face, and the leading one leads by weight.
@@ -509,14 +509,14 @@ function BudgetNote({
         <span className="tabular">{kr(budget.perMonthKr)}</span> pr. måned i gennemsnit
         {until && `, frem til ${until}`}.
       </p>
-      <p className="mt-1 text-[0.68rem] leading-relaxed text-faint">
+      <p className="mt-1 text-[0.6875rem] leading-relaxed text-faint">
         Det er et budget, ikke penge klubben har. Den stiplede linje viser, hvor
         beholdningen lander, hvis møderne fortsætter som hidtil.
       </p>
       {notes.length > 0 && (
         <ul className="mt-1.5 flex flex-col gap-1">
           {notes.map((n) => (
-            <li key={n} className="flex gap-2 text-[0.68rem] leading-relaxed text-faint">
+            <li key={n} className="flex gap-2 text-[0.6875rem] leading-relaxed text-faint">
               <span aria-hidden="true" className="mt-[0.45em] size-1.5 shrink-0 rotate-45 bg-accent" />
               {n}
             </li>
@@ -541,7 +541,7 @@ function Figure({
 }) {
   return (
     <div>
-      <dt className="flex items-center gap-1.5 text-[0.6rem] text-faint">
+      <dt className="flex items-center gap-1.5 text-[0.6875rem] text-faint">
         <span aria-hidden="true" className={keyClass} />
         {label}
       </dt>
@@ -708,7 +708,7 @@ function NothingToPlot({ books }: { books: BooksState }) {
           ))}
         </ul>
       )}
-      <p className="mt-3 text-[0.68rem] leading-relaxed text-faint">
+      <p className="mt-3 text-[0.6875rem] leading-relaxed text-faint">
         Vi tegner ikke en flad linje ved nul i mellemtiden. Den ville se ud som et
         regnskab, der går op.
       </p>
