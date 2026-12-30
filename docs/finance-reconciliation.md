@@ -1981,3 +1981,26 @@ the version production recorded.
 running the sum of what the club has collected is exactly what the bank holds. No
 kontingent outstanding; nobody has paid November ahead yet (Rasmus and Lukas usually
 do at the end of the month).
+
+### 17.8 November and December 2026 — the account extract of 30.12 (T098)
+
+**It ties out exactly, and the only difference is January paid ahead.** Month totals
+only: the extract is not in this repository.
+
+```
+20.480  collected through October (§17.7)
++1.800  nine × 200 kr. — November
++1.800  nine × 200 kr. — December
+------
+24.080  sum of payments
+  +200  January 2027, paid 30.12 and held out (as §16.9 did for August)
+------
+24.280  bank, 30.12.2026 ✓
+```
+
+The extract covers all of 2026 from an opening balance of 5.100 kr. Its running
+balance is unbroken, nothing leaves the account, and no fines were paid after February.
+Read back from production after writing: `payments` **19 rows / 24.080 kr.**
+
+**Open:** the last days of December, after the extract was taken, and
+the January row, once the club has paid it.

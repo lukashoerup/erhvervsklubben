@@ -26,6 +26,12 @@ broken when it was correct. As of 2026-09-05: **271 rows, 200 attendances** — 
 per member: six present (Lukas, Anders, Esben, Kasper, Emil, Saaby), four absent
 (Have, Mads, Oskar, Rasmus).
 
+**November and December 2026 are in the books** (2026-12-30, T098). Reconciled against
+the account extract for 2 January to 30 December, which is kept out of this public
+repository. `payments` is now **19 rows summing to 24.080 kr.**; the account held
+24.280 kr. on 30.12, and the 200 kr. between them is January 2027 paid ahead. Written
+by `20261230091833_november_december_2026_statement.sql`, version = production's.
+
 **October 2026 is in the books — and every transfer since 30.07 is now seen**
 (2026-10-24, T094, the morning of møde #31). Lukas sent four screenshots of the
 account: **saldo 20.480,00 kr.**, *Kommende betalinger 0,00*. `payments` is now
